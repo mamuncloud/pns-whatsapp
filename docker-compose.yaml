@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    command: tunnel --no-autoupdate run
+    depends_on:
+      - whatsapp
+
+  whatsapp:
+    image: aldinokemal2104/go-whatsapp-web-multidevice:latest
+    container_name: whatsapp
+    restart: unless-stopped
+    ports:
+      - "${LOCAL_PORT}:${LOCAL_PORT}"
+    volumes:
+      - whatsapp:/app/storages
+    environment:
+      - APP_BASIC_AUTH=${APP_BASIC_AUTH}
+      - APP_PORT=${LOCAL_PORT}
+      - APP_DEBUG=true
+      - APP_OS=pns.local
+      - APP_ACCOUNT_VALIDATION=false
+
+volumes:
+  whatsapp:
+
+
