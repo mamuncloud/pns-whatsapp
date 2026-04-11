@@ -2,6 +2,7 @@ version: '3.8'
 
 services:
   tunnel:
+    container_name: tunnel
     image: cloudflare/cloudflared:latest
     restart: unless-stopped
     environment:
@@ -27,5 +28,6 @@ services:
 
 volumes:
   whatsapp:
+  tunnel:
 
 
